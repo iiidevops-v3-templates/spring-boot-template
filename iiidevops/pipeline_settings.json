@@ -1,0 +1,5 @@
+{
+    "name": "Spring Boot Template",
+    "description": "A small Spring Boot project to start from: a health check, an example endpoint, tests and a Dockerfile.",
+    "arguments": []
+}

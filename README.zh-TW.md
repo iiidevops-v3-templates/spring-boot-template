@@ -1,0 +1,59 @@
+# Spring Boot 專案
+
+[English](README.md)
+
+一個可以直接開始開發的 [Spring Boot](https://spring.io/projects/spring-boot) 小專案，包含 Thymeleaf 頁面、示範 API
+端點、健康檢查、測試與 Dockerfile。建立後就能執行，不需要先填任何設定。
+
+## 執行
+
+需要先安裝 JDK 17 以上，例如 [Eclipse Temurin](https://adoptium.net/temurin/releases/)。第一次執行時會自動下載 Maven。
+
+```bash
+./mvnw spring-boot:run
+```
+
+在 Windows 上，請把 `./mvnw` 換成 `.\mvnw.cmd`。
+
+- <http://localhost:8080/>：示範頁面
+- <http://localhost:8080/hello?name=Amy>：示範 API 端點
+- <http://localhost:8080/health>：健康檢查
+
+## 開發
+
+| 想做的事 | 做法 |
+|---|---|
+| 修改頁面 | 修改 `src/main/resources/templates/index.html` 與 `HomeController.java` |
+| 新增 API 端點 | 參考 `HelloController.java` 新增 controller，它只是示範 |
+| 執行測試 | `./mvnw verify` |
+| 新增套件 | 加到 `pom.xml` 的 `dependencies` |
+| 修改專案名稱 | 修改 `pom.xml` 的 `groupId`、`artifactId`，以及套件名稱 `com.example.app`。`finalName` 請保留，`Dockerfile` 會用到 |
+
+## 用容器執行
+
+```bash
+docker build -t spring-boot-app .
+docker run --rm -p 8080:8080 spring-boot-app
+```
+
+容器不使用 root 執行。容器的健康檢查會呼叫 `/health`，要改這個端點的路徑時，請一起修改 `Dockerfile`。
+
+## III DevOps 的 CI/CD
+
+這個範本需要 III DevOps 0.5.0 以上。較舊的版本無法啟動 pipeline，請刪掉 `.gitlab-ci.yml` 裡有 `plugin-ci` 的那一行。
+
+| 檔案 | 用途 |
+|---|---|
+| `.jobs/test.gitlab-ci.yml` | 每次推送時執行測試。自己的 job 也請放在 `.jobs/` |
+| `.gitlab-ci.yml` | 引入平台與各項掃描的 job。使用「**重設 GitLab CI**」會還原成平台的版本 |
+| `iiidevops/` | 由平台使用，請保留 |
+
+SonarQube、Semgrep 等掃描請在平台的「**Pipeline 設定**」開啟，不用修改這些檔案。
+
+- **`pom.xml` 請放在根目錄。** SonarQube 掃描只會在根目錄尋找。
+- **要使用 SonarQube 掃描時，`java.version` 請維持 17。** 掃描使用 Java 17 建置，無法掃描更新的版本。
+
+## 授權
+
+範本採用 [MIT 授權](LICENSE)；您自己加上的程式要用什麼授權，由您決定。`mvnw` 與 `mvnw.cmd` 屬於 Apache Maven Wrapper，
+採用 Apache License 2.0。

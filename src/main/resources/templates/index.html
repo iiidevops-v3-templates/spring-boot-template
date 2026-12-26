@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App</title>
+</head>
+<body>
+    <h1 th:text="|Hello, ${name.isEmpty() ? 'World' : name}!|">Hello, World!</h1>
+    <form>
+        <label for="name">Your name</label>
+        <input id="name" name="name" th:value="${name}" maxlength="50">
+        <button type="submit">Say hello</button>
+    </form>
+</body>
+</html>

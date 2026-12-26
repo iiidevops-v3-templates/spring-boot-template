@@ -1,0 +1,10 @@
+test::maven:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  needs: [] # does not wait for the scans
+  script:
+    - mvn -B -ntp verify
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/TEST-*.xml
