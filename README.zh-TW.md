@@ -7,7 +7,7 @@
 
 ## 執行
 
-需要先安裝 JDK 17 以上，例如 [Eclipse Temurin](https://adoptium.net/temurin/releases/)。第一次執行時會自動下載 Maven。
+需要先安裝 JDK 25 以上，例如 [Eclipse Temurin](https://adoptium.net/temurin/releases/)。第一次執行時會自動下載 Maven。
 
 ```bash
 ./mvnw spring-boot:run
@@ -37,6 +37,7 @@ docker run --rm -p 8080:8080 spring-boot-app
 ```
 
 容器不使用 root 執行。容器的健康檢查會呼叫 `/health`，要改這個端點的路徑時，請一起修改 `Dockerfile`。
+使用唯讀檔案系統（`--read-only`）執行時，請加上 `--tmpfs /tmp`，Tomcat 會在那裡放檔案。
 
 ## III DevOps 的 CI/CD
 
@@ -51,7 +52,8 @@ docker run --rm -p 8080:8080 spring-boot-app
 SonarQube、Semgrep 等掃描請在平台的「**Pipeline 設定**」開啟，不用修改這些檔案。
 
 - **`pom.xml` 請放在根目錄。** SonarQube 掃描只會在根目錄尋找。
-- **要使用 SonarQube 掃描時，`java.version` 請維持 17。** 掃描使用 Java 17 建置，無法掃描更新的版本。
+- **要換 Java 版本時**，`pom.xml` 的 `java.version`、`.jobs/test.gitlab-ci.yml` 和 `Dockerfile` 的映像要一起改。Spring Boot
+  4.2 需要 Java 17 以上。
 
 ## 授權
 

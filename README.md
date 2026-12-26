@@ -7,7 +7,7 @@ API endpoint, a health check, tests and a Dockerfile. It runs as it is: there is
 
 ## Run it
 
-You need a JDK, version 17 or newer, such as [Eclipse Temurin](https://adoptium.net/temurin/releases/). Maven is
+You need a JDK, version 25 or newer, such as [Eclipse Temurin](https://adoptium.net/temurin/releases/). Maven is
 downloaded the first time.
 
 ```bash
@@ -38,7 +38,7 @@ docker run --rm -p 8080:8080 spring-boot-app
 ```
 
 The container does not run as root. Its health check calls `/health`, so change the `Dockerfile` if you move that
-endpoint.
+endpoint. With a read-only file system (`--read-only`), add `--tmpfs /tmp`, where Tomcat keeps its files.
 
 ## CI/CD on III DevOps
 
@@ -55,7 +55,8 @@ Scans such as SonarQube and Semgrep are switched on under **Pipeline Settings** 
 files.
 
 - **Keep `pom.xml` in the root directory.** The SonarQube scan looks for it there.
-- **Keep `java.version` at 17 to use the SonarQube scan.** It builds with Java 17, so it cannot scan a newer version.
+- **To use another version of Java**, change `java.version` in `pom.xml` and the images in `.jobs/test.gitlab-ci.yml` and the
+  `Dockerfile` together. Spring Boot 4.2 needs Java 17 or newer.
 
 ## License
 

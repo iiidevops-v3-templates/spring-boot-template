@@ -15,8 +15,7 @@
     <version>0.0.1-SNAPSHOT</version>
 
     <properties>
-        <!-- The SonarQube scan of the platform builds with Java 17 -->
-        <java.version>17</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>
